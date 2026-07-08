@@ -1,0 +1,25 @@
+@"
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+
+# Fichiers locaux
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+
+# Dossiers temporaires
+tmp/
+cache/
+logs/
+
+# Dépendances éventuelles
+vendor/
+node_modules/
+"@ | Set-Content .gitignore -Encoding UTF8
