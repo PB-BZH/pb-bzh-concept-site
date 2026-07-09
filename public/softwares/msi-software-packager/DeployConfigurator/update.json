@@ -1,0 +1,12 @@
+{
+  "ProductName": "Deploy Configurator",
+  "Version": "2.2.0",
+  "Publisher": "PB BZH Concept",
+  "DownloadPage": "https://www.pb-bzh-concept.fr/softwares/download.php?category=msi-software-packager\u0026product=DeployConfigurator",
+  "PrivacyPage": "https://www.pb-bzh-concept.fr/softwares/privacy.php",
+  "MsiUrl": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/DeployConfigurator/DeployConfigurator.msi",
+  "WebSetupUrl": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/DeployConfigurator/DeployConfiguratorWebSetup.exe",
+  "UpdateManifestUrl": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/DeployConfigurator/update.json",
+  "ReleaseDate": "2026-07-09",
+  "ApplicationId": "DeployConfigurator"
+}
