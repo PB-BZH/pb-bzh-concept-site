@@ -565,3 +565,162 @@ a {
         font-size: 1.9rem;
     }
 }
+/* ==================================================
+   MOBILE FIX - PB BZH SOFTWARES
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    header,
+    .site-header,
+    .page-header,
+    .software-header,
+    .catalog-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 14px;
+        text-align: center;
+    }
+
+    header > *,
+    .site-header > *,
+    .page-header > *,
+    .software-header > *,
+    .catalog-header > * {
+        max-width: 100%;
+    }
+
+    .brand,
+    .header-brand,
+    .software-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .brand img,
+    .logo,
+    .site-logo,
+    .software-logo,
+    .product-icon,
+    .app-icon {
+        width: 110px;
+        max-width: 110px;
+        height: auto;
+        flex: 0 0 auto;
+    }
+
+    .site-banner,
+    .banner,
+    .header-banner {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    nav,
+    .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        font-size: 0.92rem;
+    }
+
+    main,
+    .main,
+    .container,
+    .content,
+    .page-content,
+    .catalog-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 18px 14px;
+    }
+
+    h1 {
+        max-width: 100%;
+        font-size: 1.65rem;
+        line-height: 1.12;
+        overflow-wrap: break-word;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+        line-height: 1.15;
+    }
+
+    .card,
+    .software-card,
+    .project-card,
+    .download-card,
+    .category-card {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 18px;
+    }
+
+    .actions,
+    .button-row,
+    .download-actions,
+    .software-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .button,
+    .btn,
+    a.button,
+    a.btn {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    footer,
+    .site-footer {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 14px;
+        text-align: center;
+    }
+}

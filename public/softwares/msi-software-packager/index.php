@@ -109,225 +109,400 @@ usort($projects, function ($a, $b) {
 ?>
 <!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <title>msi-software-packager</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<head>
+		<meta charset="utf-8">
+			<title>msi-software-packager</title>
+			<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0" type="image/png">
-    <link rel="shortcut icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0" type="image/png">
-    <link rel="apple-touch-icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0">
+				<link rel="icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=1.5.7" type="image/png">
+					<link rel="shortcut icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=1.5.7" type="image/png">
+						<link rel="apple-touch-icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=1.5.7">
 
-    <style>
-        body {
-            font-family: Segoe UI, Arial, sans-serif;
-            margin: 40px;
-            background: #f5f5f5;
-            color: #222;
-        }
+							<style>
+								body {
+								font-family: Segoe UI, Arial, sans-serif;
+								margin: 40px;
+								background: #f5f5f5;
+								color: #222;
+								}
 
-        header {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            margin-bottom: 30px;
-        }
+								header {
+								display: flex;
+								align-items: center;
+								gap: 22px;
+								margin-bottom: 30px;
+								}
 
-        header img {
-            width: 124px;
-            height: 124px;
-            object-fit: contain;
-            border-radius: 12px;
-            display: block;
-        }
+								header img {
+								width: 124px;
+								height: 124px;
+								object-fit: contain;
+								border-radius: 12px;
+								display: block;
+								}
 
-        h1 {
-            margin: 0;
-        }
+								h1 {
+								margin: 0;
+								}
 
-        .subtitle {
-            color: #666;
-            margin-top: 6px;
-        }
+								.subtitle {
+								color: #666;
+								margin-top: 6px;
+								}
 
-        .contact {
-            color: #555;
-            margin-top: 8px;
-            font-size: 14px;
-        }
+								.contact {
+								color: #555;
+								margin-top: 8px;
+								font-size: 14px;
+								}
 
-        .contact a {
-            color: #1f5f99;
-            text-decoration: none;
-            font-weight: 600;
-        }
+								.site-banner {
+								display: block;
+								max-width: 600px;
+								width: 34vw;
+								height: auto;
+								object-fit: contain;
+								}
 
-        .contact a:hover {
-            text-decoration: underline;
-        }
+								.contact a {
+								color: #1f5f99;
+								text-decoration: none;
+								font-weight: 600;
+								}
 
-        .project {
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 22px 26px;
-            margin-bottom: 14px;
-            max-width: 860px;
-        }
+								.contact a:hover {
+								text-decoration: underline;
+								}
 
-        .project h2 {
-            margin: 0 0 14px 0;
-            font-size: 22px;
-        }
+								.project {
+								background: #fff;
+								border: 1px solid #ddd;
+								border-radius: 8px;
+								padding: 22px 26px;
+								margin-bottom: 14px;
+								max-width: 860px;
+								}
 
-        a.button {
-            display: inline-block;
-            text-decoration: none;
-            color: #fff;
-            background: #1f5f99;
-            padding: 10px 16px;
-            border-radius: 4px;
-            margin-right: 10px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
+								.project h2 {
+								margin: 0 0 14px 0;
+								font-size: 22px;
+								}
 
-        a.button:hover {
-            background: #17486f;
-        }
+								a.button {
+								display: inline-block;
+								text-decoration: none;
+								color: #fff;
+								background: #1f5f99;
+								padding: 10px 16px;
+								border-radius: 4px;
+								margin-right: 10px;
+								margin-bottom: 8px;
+								font-weight: 600;
+								}
 
-        a.button.secondary {
-            background: #444;
-        }
+								a.button:hover {
+								background: #17486f;
+								}
 
-        a.button.secondary:hover {
-            background: #222;
-        }
+								a.button.secondary {
+								background: #444;
+								}
 
-        .disabled {
-            display: inline-block;
-            color: #777;
-            background: #eee;
-            padding: 10px 16px;
-            border-radius: 4px;
-            margin-right: 10px;
-            margin-bottom: 8px;
-        }
+								a.button.secondary:hover {
+								background: #222;
+								}
 
-        .back {
-            margin-top: 25px;
-        }
+								.disabled {
+								display: inline-block;
+								color: #777;
+								background: #eee;
+								padding: 10px 16px;
+								border-radius: 4px;
+								margin-right: 10px;
+								margin-bottom: 8px;
+								}
 
-        .back a {
-            color: #1f5f99;
-            text-decoration: none;
-        }
+								.back {
+								margin-top: 25px;
+								}
 
-        .back a:hover {
-            text-decoration: underline;
-        }
+								.back a {
+								color: #1f5f99;
+								text-decoration: none;
+								}
 
-        .empty {
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 18px 22px;
-            max-width: 820px;
-            color: #666;
-        }
-        
-        .site-banner {
-            display: block;
-            max-width: 600px;
-            width: 34vw;
-            height: auto;
-            object-fit: contain;
-        }
+								.back a:hover {
+								text-decoration: underline;
+								}
 
-        footer {
-            margin-top: 34px;
-            padding-top: 18px;
-            border-top: 1px solid #ddd;
-            color: #666;
-            max-width: 860px;
-            font-size: 14px;
-        }
+								.empty {
+								background: #fff;
+								border: 1px solid #ddd;
+								border-radius: 8px;
+								padding: 18px 22px;
+								max-width: 820px;
+								color: #666;
+								}
 
-        footer p {
-            margin: 6px 0;
-        }
+								footer {
+								margin-top: 34px;
+								padding-top: 18px;
+								border-top: 1px solid #ddd;
+								color: #666;
+								max-width: 860px;
+								font-size: 14px;
+								}
 
-        footer a {
-            color: #1f5f99;
-            text-decoration: none;
-            font-weight: 600;
-        }
+								footer p {
+								margin: 6px 0;
+								}
 
-        footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
+								footer a {
+								color: #1f5f99;
+								text-decoration: none;
+								font-weight: 600;
+								}
 
-<header>
-    <img src="../assets/software-icon.png?v=2.2.1" alt="MSI Software Packager">
-    <div>
-        <h1>msi-software-packager</h1>
-        <div class="subtitle">Packages MSI, bundles offline et web installers.</div>
-        <div class="contact">
-            contact : <a href="mailto:admin@pb-bzh-concept.fr">admin@pb-bzh-concept.fr</a>
-        </div>
-    </div>
-    <img class="site-banner"
-         src="../assets/banner-pb-bzh-concept.png"
-         alt="PB BZH Concept - Applications sur mesure, déploiement sécurisé, solutions numériques">
-</header>
+								footer a:hover {
+								text-decoration: underline;
+								}
 
-<?php if (count($projects) === 0): ?>
-    <div class="empty">
-        Aucun package disponible pour le moment.
-    </div>
-<?php else: ?>
-    <?php foreach ($projects as $project): ?>
-        <div class="project">
-            <h2><?= h($project['name']) ?></h2>
+								/* ==================================================
+								MOBILE FIX - PB BZH SOFTWARES
+								================================================== */
 
-            <?php if ($project['webSetup'] !== null): ?>
-                <a class="button" href="<?= h($project['webSetup']) ?>">
-                    Télécharger l'installateur web
-                </a>
-            <?php else: ?>
-                <span class="disabled">Installateur web indisponible</span>
-            <?php endif; ?>
+								* {
+								box-sizing: border-box;
+								}
 
-            <?php if ($project['msi'] !== null): ?>
-                <a class="button secondary" href="<?= h($project['msi']) ?>">
-                    Télécharger le MSI direct
-                </a>
-            <?php else: ?>
-                <span class="disabled">MSI indisponible</span>
-            <?php endif; ?>
+								html,
+								body {
+								max-width: 100%;
+								overflow-x: hidden;
+								}
+
+								img {
+								max-width: 100%;
+								height: auto;
+								}
+
+								@media (max-width: 700px) {
+
+								body {
+								margin: 0;
+								padding: 0;
+								}
+
+								header,
+								.site-header,
+								.page-header,
+								.software-header,
+								.catalog-header {
+								display: flex;
+								flex-direction: column;
+								align-items: center;
+								gap: 14px;
+								width: 100%;
+								max-width: 100%;
+								padding: 18px 14px;
+								text-align: center;
+								}
+
+								header > *,
+								.site-header > *,
+								.page-header > *,
+								.software-header > *,
+								.catalog-header > * {
+								max-width: 100%;
+								}
+
+								.brand,
+								.header-brand,
+								.software-brand {
+								display: flex;
+								flex-direction: column;
+								align-items: center;
+								gap: 8px;
+								max-width: 100%;
+								text-align: center;
+								}
+
+								.brand img,
+								.logo,
+								.site-logo,
+								.software-logo,
+								.product-icon,
+								.app-icon {
+								width: 110px;
+								max-width: 110px;
+								height: auto;
+								flex: 0 0 auto;
+								}
+
+								.site-banner,
+								.banner,
+								.header-banner {
+								display: block;
+								width: 100%;
+								max-width: 340px;
+								height: auto;
+								margin: 0 auto;
+								}
+
+								nav,
+								.site-nav {
+								display: flex;
+								flex-wrap: wrap;
+								justify-content: center;
+								gap: 12px;
+								width: 100%;
+								font-size: 0.92rem;
+								}
+
+								main,
+								.main,
+								.container,
+								.content,
+								.page-content,
+								.catalog-content {
+								width: 100%;
+								max-width: 100%;
+								margin: 0;
+								padding: 18px 14px;
+								}
+
+								h1 {
+								max-width: 100%;
+								font-size: 1.65rem;
+								line-height: 1.12;
+								overflow-wrap: break-word;
+								}
+
+								h2 {
+								font-size: 1.35rem;
+								line-height: 1.15;
+								}
+
+								.card,
+								.software-card,
+								.project-card,
+								.download-card,
+								.category-card {
+								width: 100%;
+								max-width: 100%;
+								margin-left: 0;
+								margin-right: 0;
+								padding: 18px;
+								}
+
+								.actions,
+								.button-row,
+								.download-actions,
+								.software-actions {
+								display: flex;
+								flex-direction: column;
+								align-items: stretch;
+								gap: 10px;
+								width: 100%;
+								}
+
+								.button,
+								.btn,
+								a.button,
+								a.btn {
+								width: 100%;
+								max-width: 100%;
+								justify-content: center;
+								text-align: center;
+								white-space: normal;
+								line-height: 1.25;
+								}
+
+								footer,
+								.site-footer {
+								width: 100%;
+								max-width: 100%;
+								padding: 18px 14px;
+								text-align: center;
+								}
+								}
+							</style>
+						</head>
+	<body>
+
+		<header>
+			<img src="/softwares/assets/software-icon.png?v=1.5.7" alt="MSI Software Packager">
+				<div>
+					<h1>msi-software-packager</h1>
+					<div class="subtitle">Packages MSI, bundles offline et web installers.</div>
+					<div class="contact">
+						contact : <a href="mailto:admin@pb-bzh-concept.fr">admin@pb-bzh-concept.fr</a>
+					</div>
+				</div>
+			<img class="site-banner"
+					src="/softwares/assets/banner-pb-bzh-concept.png?v=2.2.0"
+					alt="PB BZH Concept - Applications sur mesure, déploiement sécurisé, solutions numériques">
+
+				</header>
+
+		<?php if (count($projects) === 0): ?>
+		<div class="empty">
+			Aucun package disponible pour le moment.
+		</div>
+		<?php else: ?>
+		<?php foreach ($projects as $project): ?>
+		<div class="project">
+			<h2>
+				<?= h($project['name']) ?>
+			</h2>
+
+			<?php if ($project['webSetup'] !== null): ?>
+			<a class="button" href="
+				<?= h($project['webSetup']) ?>">
+				Télécharger l'installateur web
+			</a>
+			<?php else: ?>
+			<span class="disabled">Installateur web indisponible</span>
+			<?php endif; ?>
+
+			<?php if ($project['msi'] !== null): ?>
+			<a class="button secondary" href="
+				<?= h($project['msi']) ?>">
+				Télécharger le MSI direct
+			</a>
+			<?php else: ?>
+			<span class="disabled">MSI indisponible</span>
+			<?php endif; ?>
 
 			<?php if ($project['apk'] !== null): ?>
-			<a class="button" href="<?= h($project['apk']) ?>">
+			<a class="button" href="
+				<?= h($project['apk']) ?>">
 				Télécharger l'APK Android
 			</a>
 			<?php endif; ?>
-        </div>
-    <?php endforeach; ?>
-<?php endif; ?>
+		</div>
+		<?php endforeach; ?>
+		<?php endif; ?>
 
-<p class="back">
-    <a href="../">← Retour au catalogue logiciels</a>
-</p>
+		<p class="back">
+			<a href="../">← Retour au catalogue logiciels</a>
+		</p>
 
-<footer>
-    <p>© <?= date('Y') ?> PB BZH Concept - Tous droits réservés.</p>
-    <p>contact : <a href="mailto:admin@pb-bzh-concept.fr">admin@pb-bzh-concept.fr</a></p>
-    <p><a href="/privacy.php">Politique de confidentialité</a></p>
-    <p><a href="/">← Accueil du site</a></p>
-</footer>
+		<footer>
+			<p>
+				© <?= date('Y') ?> PB BZH Concept - Tous droits réservés.
+			</p>
+			<p>
+				contact : <a href="mailto:admin@pb-bzh-concept.fr">admin@pb-bzh-concept.fr</a>
+			</p>
+			<p>
+				<a href="/privacy.php">Politique de confidentialité</a>
+			</p>
+			<p>
+				<a href="/">Accueil du site</a>
+			</p>
 
-</body>
+		</footer>
+
+	</body>
 </html>

@@ -129,150 +129,319 @@ $displayCategory = friendly_name_from_slug($category);
     <title><?= h($displayProduct) ?> - Téléchargement</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0" type="image/png">
-    <link rel="shortcut icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0" type="image/png">
-    <link rel="apple-touch-icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0">
+    <link rel="icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=1.5.7" type="image/png">
+    <link rel="shortcut icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=1.5.7" type="image/png">
+    <link rel="apple-touch-icon" href="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=1.5.7">
 
     <style>
-        body {
-            font-family: Segoe UI, Arial, sans-serif;
-            margin: 40px;
-            background: #f5f5f5;
-            color: #222;
-        }
+		body {
+		font-family: Segoe UI, Arial, sans-serif;
+		margin: 40px;
+		background: #f5f5f5;
+		color: #222;
+		}
 
-        header {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-bottom: 30px;
-        }
+		header {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		margin-bottom: 30px;
+		}
 
-        header img {
-            width: 72px;
-            height: 72px;
-            border-radius: 12px;
-        }
+		header img {
+		width: 140px;
+		height: 140px;
+		object-fit: contain;
+		border-radius: 12px;
+		display: block;
+		}
 
-        h1 {
-            margin: 0;
-        }
+		.site-banner {
+		display: block;
+		max-width: 600px;
+		width: 34vw;
+		height: auto;
+		object-fit: contain;
+		}
 
-        .subtitle {
-            color: #666;
-            margin-top: 6px;
-        }
+		h1 {
+		margin: 0;
+		}
 
-        .contact {
-            color: #555;
-            margin-top: 8px;
-            font-size: 14px;
-        }
+		.subtitle {
+		color: #666;
+		margin-top: 6px;
+		}
 
-        .contact a {
-            color: #1f5f99;
-            text-decoration: none;
-            font-weight: 600;
-        }
+		.contact {
+		color: #555;
+		margin-top: 8px;
+		font-size: 14px;
+		}
 
-        .contact a:hover {
-            text-decoration: underline;
-        }
+		.contact a {
+		color: #1f5f99;
+		text-decoration: none;
+		font-weight: 600;
+		}
 
-        .download-card {
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 22px 26px;
-            margin-bottom: 14px;
-            max-width: 860px;
-        }
+		.contact a:hover {
+		text-decoration: underline;
+		}
 
-        .download-card h2 {
-            margin: 0 0 14px 0;
-            font-size: 22px;
-        }
+		.download-card {
+		background: #fff;
+		border: 1px solid #ddd;
+		border-radius: 8px;
+		padding: 22px 26px;
+		margin-bottom: 14px;
+		max-width: 860px;
+		}
 
-        a.button {
-            display: inline-block;
-            text-decoration: none;
-            color: #fff;
-            background: #1f5f99;
-            padding: 10px 16px;
-            border-radius: 4px;
-            margin-right: 10px;
-            margin-bottom: 8px;
-        }
+		.download-card h2 {
+		margin: 0 0 14px 0;
+		font-size: 22px;
+		}
 
-        a.button:hover {
-            background: #17486f;
-        }
+		a.button {
+		display: inline-block;
+		text-decoration: none;
+		color: #fff;
+		background: #1f5f99;
+		padding: 10px 16px;
+		border-radius: 4px;
+		margin-right: 10px;
+		margin-bottom: 8px;
+		}
 
-        a.button.secondary {
-            background: #444;
-        }
+		a.button:hover {
+		background: #17486f;
+		}
 
-        a.button.secondary:hover {
-            background: #222;
-        }
+		a.button.secondary {
+		background: #444;
+		}
 
-        .disabled {
-            display: inline-block;
-            color: #777;
-            background: #eee;
-            padding: 10px 16px;
-            border-radius: 4px;
-            margin-right: 10px;
-            margin-bottom: 8px;
-        }
+		a.button.secondary:hover {
+		background: #222;
+		}
 
-        .details {
-            margin-top: 20px;
-            color: #666;
-            font-size: 14px;
-        }
+		.disabled {
+		display: inline-block;
+		color: #777;
+		background: #eee;
+		padding: 10px 16px;
+		border-radius: 4px;
+		margin-right: 10px;
+		margin-bottom: 8px;
+		}
 
-        .back {
-            margin-top: 25px;
-        }
+		.details {
+		margin-top: 20px;
+		color: #666;
+		font-size: 14px;
+		}
 
-        .back a {
-            color: #1f5f99;
-            text-decoration: none;
-        }
+		.back {
+		margin-top: 25px;
+		}
 
-        .back a:hover {
-            text-decoration: underline;
-        }
+		.back a {
+		color: #1f5f99;
+		text-decoration: none;
+		}
 
-        footer {
-            margin-top: 34px;
-            padding-top: 18px;
-            border-top: 1px solid #ddd;
-            color: #666;
-            max-width: 860px;
-            font-size: 14px;
-        }
+		.back a:hover {
+		text-decoration: underline;
+		}
 
-        footer p {
-            margin: 6px 0;
-        }
+		footer {
+		margin-top: 34px;
+		padding-top: 18px;
+		border-top: 1px solid #ddd;
+		color: #666;
+		max-width: 860px;
+		font-size: 14px;
+		}
 
-        footer a {
-            color: #1f5f99;
-            text-decoration: none;
-            font-weight: 600;
-        }
+		footer p {
+		margin: 6px 0;
+		}
 
-        footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
+		footer a {
+		color: #1f5f99;
+		text-decoration: none;
+		font-weight: 600;
+		}
+
+		footer a:hover {
+		text-decoration: underline;
+		}
+		/* ==================================================
+   MOBILE FIX - PB BZH SOFTWARES
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    header,
+    .site-header,
+    .page-header,
+    .software-header,
+    .catalog-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 14px;
+        text-align: center;
+    }
+
+    header > *,
+    .site-header > *,
+    .page-header > *,
+    .software-header > *,
+    .catalog-header > * {
+        max-width: 100%;
+    }
+
+    .brand,
+    .header-brand,
+    .software-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .brand img,
+    .logo,
+    .site-logo,
+    .software-logo,
+    .product-icon,
+    .app-icon {
+        width: 110px;
+        max-width: 110px;
+        height: auto;
+        flex: 0 0 auto;
+    }
+
+    .site-banner,
+    .banner,
+    .header-banner {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    nav,
+    .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        font-size: 0.92rem;
+    }
+
+    main,
+    .main,
+    .container,
+    .content,
+    .page-content,
+    .catalog-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 18px 14px;
+    }
+
+    h1 {
+        max-width: 100%;
+        font-size: 1.65rem;
+        line-height: 1.12;
+        overflow-wrap: break-word;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+        line-height: 1.15;
+    }
+
+    .card,
+    .software-card,
+    .project-card,
+    .download-card,
+    .category-card {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 18px;
+    }
+
+    .actions,
+    .button-row,
+    .download-actions,
+    .software-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .button,
+    .btn,
+    a.button,
+    a.btn {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    footer,
+    .site-footer {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 14px;
+        text-align: center;
+    }
+}
+	</style>
 </head>
 <body>
 
 <header>
-    <img src="https://www.pb-bzh-concept.fr/softwares/assets/software-icon.png?v=2.2.0" alt="Software">
+    <img src="assets/software-icon.png?v=1.5.7" alt="Software">
     <div>
         <h1><?= h($displayProduct) ?></h1>
         <div class="subtitle">
@@ -282,6 +451,9 @@ $displayCategory = friendly_name_from_slug($category);
             contact : <a href="mailto:admin@pb-bzh-concept.fr">admin@pb-bzh-concept.fr</a>
         </div>
     </div>
+		<img class="site-banner"
+			 src="assets/banner-pb-bzh-concept.png"
+			 alt="PB BZH Concept - Applications sur mesure, déploiement sécurisé, solutions numériques">
 </header>
 
 <div class="download-card">
@@ -324,6 +496,9 @@ $displayCategory = friendly_name_from_slug($category);
     <p>© <?= date('Y') ?> PB BZH Concept - Tous droits réservés.</p>
     <p>contact : <a href="mailto:admin@pb-bzh-concept.fr">admin@pb-bzh-concept.fr</a></p>
     <p><a href="/privacy.php">Politique de confidentialité</a></p>
+	<p>
+		<a href="/">Accueil du site</a>
+	</p>
 </footer>
 
 </body>

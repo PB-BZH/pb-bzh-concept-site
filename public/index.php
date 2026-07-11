@@ -9,7 +9,6 @@ $links = [
         'subtitle' => 'Applications métier Windows et Android',
         'description' => 'Présentation des réalisations, prestations, méthode de travail et contact.',
         'url' => '/portfolio/',
-        'externalUrl' => 'https://portfolio.pb-bzh-concept.fr/',
         'label' => 'Voir le portfolio',
     ],
     [
@@ -17,13 +16,12 @@ $links = [
         'subtitle' => 'Catalogue logiciel',
         'description' => 'Téléchargement des applications, installateurs, APK, manifestes et fichiers de publication.',
         'url' => '/softwares/',
-        'externalUrl' => 'https://softwares.pb-bzh-concept.fr/',
         'label' => 'Voir les logiciels',
     ],
 ];
 
 function e(string $value): string {
-    return htmlspecialchars($value,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 ?>
 <!doctype html>
@@ -52,12 +50,10 @@ function e(string $value): string {
             box-sizing: border-box;
         }
 
-        header img {
-            width: 140px;
-            height: 140px;
-            object-fit: contain;
-            border-radius: 12px;
-            display: block;
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         body {
@@ -68,35 +64,48 @@ function e(string $value): string {
             background: var(--bg);
         }
 
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
         .page {
-            max-width: 980px;
+            width: min(980px, 100%);
             margin: 0 auto;
             padding: 48px 20px;
         }
 
-        header {
+        .home-header {
             margin-bottom: 34px;
         }
 
-        .brand {
-            display: inline-flex;
+        .brand-strip {
+            display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 18px;
             margin-bottom: 28px;
         }
 
-        .brand-mark {
-            display: grid;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-            color: #ffffff;
-            background: var(--primary);
-            border-radius: var(--radius);
-            font-weight: 800;
+        .brand-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+            flex: 0 0 auto;
+        }
+
+        .brand-banner {
+            display: block;
+            width: min(600px, 54vw);
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            flex: 0 1 auto;
         }
 
         h1 {
+            max-width: 820px;
             margin: 0;
             font-size: clamp(2rem, 4vw, 3rem);
             line-height: 1.1;
@@ -142,14 +151,6 @@ function e(string $value): string {
             letter-spacing: 0.06em;
         }
 
-        .site-banner {
-            display: block;
-            max-width: 600px;
-            width: 34vw;
-            height: auto;
-            object-fit: contain;
-        }
-
         .card h2 {
             margin: 12px 0 8px;
             font-size: 1.55rem;
@@ -184,12 +185,87 @@ function e(string $value): string {
         }
 
         @media (max-width: 720px) {
-            .cards {
-                grid-template-columns: 1fr;
+            .page {
+                padding: 28px 16px 34px;
             }
 
+            .home-header {
+                text-align: center;
+            }
+
+            .brand-strip {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 30px;
+            }
+
+            .brand-logo {
+                width: 112px;
+                height: 112px;
+            }
+
+            .brand-banner {
+                width: min(280px, 100%);
+                max-width: 350px;
+            }
+
+            h1 {
+                max-width: 100%;
+                font-size: 1.75rem;
+                line-height: 1.12;
+            }
+
+            .intro {
+                max-width: 100%;
+                font-size: 1rem;
+                line-height: 1.65;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card {
+                min-height: auto;
+                padding: 20px 18px;
+                text-align: left;
+            }
+
+            .card h2 {
+                font-size: 1.45rem;
+            }
+
+            .button {
+                width: 100%;
+                margin-top: 24px;
+                text-align: center;
+            }
+
+            footer {
+                text-align: center;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 450px) {
             .page {
-                padding-top: 32px;
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            h1 {
+                font-size: 1.55rem;
+            }
+
+            .brand-logo {
+                width: 104px;
+                height: 104px;
+            }
+
+            .brand-banner {
+                max-width: 450px;
             }
         }
     </style>
@@ -197,14 +273,19 @@ function e(string $value): string {
 
 <body>
 <div class="page">
-    <header>
-        <div class="brand">
-            <img src="portfolio/assets/pb-bzh-logo.png" alt="PB-BZH Concept">
-        <img
-                class="site-banner"
-                src="portfolio/assets/banner-pb-bzh-concept.png"
-                alt="PB BZH Concept - Applications sur mesure, déploiement sécurisé, solutions numériques">
+    <header class="home-header">
+        <div class="brand-strip">
+            <img
+                    class="brand-logo"
+                    src="/portfolio/assets/pb-bzh-logo.png"
+                    alt="PB-BZH Concept">
+
+            <img
+                    class="brand-banner"
+                    src="/portfolio/assets/banner-pb-bzh-concept.png"
+                    alt="PB BZH Concept - Applications sur mesure, déploiement sécurisé, solutions numériques">
         </div>
+
         <h1>Applications métier, logiciels et outils de publication.</h1>
 
         <p class="intro">

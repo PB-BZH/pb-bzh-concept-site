@@ -1,0 +1,12 @@
+{
+  "applicationId": "GestionPlanningPersonnel",
+  "productName": "Gestion Planning Personnel",
+  "version": "1.5.7",
+  "type": "msi",
+  "fileName": "GestionPlanningPersonnel.msi",
+  "url": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/GestionPlanningPersonnel/GestionPlanningPersonnel.msi",
+  "downloadUrl": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/GestionPlanningPersonnel/GestionPlanningPersonnel.msi",
+  "artifactUrl": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/GestionPlanningPersonnel/GestionPlanningPersonnel.msi",
+  "sha256Url": "https://www.pb-bzh-concept.fr/softwares/msi-software-packager/GestionPlanningPersonnel/GestionPlanningPersonnel.msi.sha256.txt",
+  "publishedAtUtc": "2026-07-10T20:38:56.0442351Z"
+}
